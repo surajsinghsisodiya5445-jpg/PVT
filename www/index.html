@@ -1,1 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>My designs</title>
+<style>
+  :root {
+    --bg: #040406;
+    --bg-grad:
+      radial-gradient(ellipse 80% 42% at 15% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%),
+      radial-gradient(ellipse 70% 45% at 88% 14%, rgba(120, 140, 255, 0.12), transparent 70%),
+      #040406;
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-strong: rgba(18, 18, 24, 0.84);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --accent: #ff2d55;
+    --text: #f7f7fa;
+    --muted: rgba(247, 247, 250, 0.54);
+    --tile-dark: rgba(255, 255, 255, 0.07);
+    --overlay: rgba(6, 6, 10, 0.86);
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+  }
+  html[data-mode="light"] {
+    --bg: #f6f7fb;
+    --bg-grad:
+      radial-gradient(ellipse 90% 45% at 12% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 62%),
+      radial-gradient(ellipse 80% 48% at 90% 10%, rgba(59, 130, 246, 0.08), transparent 68%),
+      #f6f7fb;
+    --glass: rgba(255, 255, 255, 0.54);
+    --glass-strong: rgba(255, 255, 255, 0.84);
+    --glass-border: rgba(255, 255, 255, 0.82);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(15, 15, 22, 0.04);
+    --shadow: 0 8px 24px rgba(15, 18, 35, 0.07), 0 1px 2px rgba(15, 18, 35, 0.03);
+    --text: #111116;
+    --muted: rgba(17, 17, 22, 0.50);
+    --tile-dark: rgba(255, 255, 255, 0.78);
+    --overlay: rgba(246, 247, 251, 0.90);
+  }
+  html[data-mode="glass"] {
+    --bg: #0b0e17;
+    --bg-grad:
+      radial-gradient(ellipse 90% 50% at 15% 4%, rgba(255, 45, 85, 0.28), transparent 60%),
+      radial-gradient(ellipse 80% 50% at 86% 18%, rgba(56, 189, 248, 0.24), transparent 62%),
+      radial-gradient(ellipse 75% 55% at 50% 95%, rgba(168, 85, 247, 0.22), transparent 68%),
+      #0b0e17;
+    --glass: rgba(255, 255, 255, 0.11);
+    --glass-strong: rgba(255, 255, 255, 0.18);
+    --glass-border: rgba(255, 255, 255, 0.34);
+    --glass-highlight: inset 0 1.5px 1px rgba(255, 255, 255, 0.62), inset 0 -1.5px 2px rgba(0, 0, 0, 0.18);
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+    --text: #ffffff;
+    --muted: rgba(255, 255, 255, 0.72);
+    --tile-dark: rgba(255, 255, 255, 0.10);
+    --overlay: rgba(11, 14, 23, 0.76);
+  }
 
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  html, body {
+    width: 100%; height: 100%; min-height: 100dvh;
+    margin: 0; padding: 0;
+    background: var(--bg-grad);
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.24s ease, color 0.24s ease;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: -20%; z-index: 0; pointer-events: none;
+    background: radial-gradient(circle at 50% 8%, var(--ambient-tint, transparent) 0%, transparent 52%);
+    opacity: 0.16;
+    transition: background 0.5s ease;
+  }
+  html[data-mode="glass"] body::before { opacity: 0.32; }
+
+  .screen {
+    position: fixed; inset: 0; height: 100dvh;
+    overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    padding: calc(14px + var(--sat)) calc(14px + var(--sar)) calc(76px + var(--sab)) calc(14px + var(--sal));
+    background: transparent;
+    will-change: transform, opacity;
+    transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  #start-screen { z-index: 10; opacity: 1; transform: translate3d(0,0,0) scale(1); }
+  #start-screen.behind { opacity: 0; visibility: hidden; transform: translate3d(-6%,0,0) scale(0.95); pointer-events: none; }
+  #cat-view { z-index: 20; opacity: 0; visibility: hidden; transform: translate3d(0,12px,0) scale(0.97); pointer-events: none; }
+  #cat-view.active { opacity: 1; visibility: visible; transform: translate3d(0,0,0) scale(1); pointer-events: auto; }
+  #cat-view:not(.active) * { pointer-events: none !important; }
+
+  .start-header {
+    font-size: clamp(50px, 15vw, 90px);
+    font-weight: 200; letter-spacing: -0.045em; color: var(--accent);
+    line-height: 0.94; margin: 10px 0 16px 2px;
+    white-space: nowrap; user-select: none; cursor: pointer;
+  }
+
+  /* Glass Floating Circle Buttons (aligned 40x40, GPU-fast) */
+  .circle-btn, .daynight-btn, .sel-icon-btn, .pill-btn {
+    position: relative;
+    overflow: hidden;
+    background: var(--glass);
+    backdrop-filter: blur(14px) saturate(200%);
+    -webkit-backdrop-filter: blur(14px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+      inset 0 -2px 3px rgba(15, 20, 40, 0.08),
+      inset 1.5px 0 2px rgba(56, 189, 248, 0.16),
+      inset -1.5px 0 2px rgba(255, 45, 85, 0.12),
+      var(--shadow);
+    color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none; touch-action: manipulation;
+    transform: translate3d(0,0,0);
+    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+  }
+  .circle-btn::before, .daynight-btn::before, .sel-icon-btn::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 42% at var(--mx, 30%) var(--my, 24%), rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.12) 45%, transparent 72%),
+      linear-gradient(155deg, rgba(255,255,255,0.34) 0%, transparent 40%, rgba(255,255,255,0.12) 100%);
+    opacity: 0.85;
+  }
+  .circle-btn, .daynight-btn { width: 40px; height: 40px; border-radius: 999px; padding: 0; }
+  .circle-btn svg, .daynight-btn svg { width: 19px; height: 19px; pointer-events: none; position: relative; z-index: 1; }
+  .circle-btn:active, .daynight-btn:active, .sel-icon-btn:active { transform: scale(1.12, 0.88); }
+  .circle-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(255,45,85,0.14); }
+  .circle-btn.primary-plus {
+    background: var(--accent); color: #fff; border-color: transparent;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 40%, transparent), inset 0 1px 0 rgba(255,255,255,0.34);
+  }
+
+  .daynight-btn {
+    position: fixed; top: calc(14px + var(--sat)); right: calc(14px + var(--sar));
+    z-index: 55;
+  }
+
+  /* Start Screen Tiles */
+  .tiles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .tile {
+    position: relative; height: 132px; border-radius: 24px;
+    background: var(--accent); color: #fff;
+    overflow: hidden; cursor: pointer; user-select: none;
+    touch-action: manipulation;
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 8px 22px rgba(0,0,0,0.16);
+    transform: translate3d(0,0,0);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tile:active { transform: scale(0.96); }
+  .tile.dark-tile {
+    background: var(--tile-dark); color: var(--text);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight), var(--shadow);
+  }
+  .tile-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 0.45s ease; pointer-events: none;
+  }
+  .tile-photo.visible { opacity: 1; }
+  .tile-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.12) 55%, transparent 100%);
+    opacity: 0; pointer-events: none;
+  }
+  .tile.has-photo .tile-scrim { opacity: 1; }
+  .tile.has-photo { color: #fff !important; }
+  .tile-content {
+    position: relative; z-index: 2; height: 100%; padding: 14px 16px;
+    display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+  }
+  .tile-count { font-size: 36px; font-weight: 300; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .tile-name { font-size: 15px; font-weight: 600; text-transform: lowercase; letter-spacing: -0.2px; }
+
+  /* Sticky Top Nav & Toolbar */
+  .sticky-glass-top {
+    position: sticky; top: 0; z-index: 35;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px 8px 0; margin-bottom: 4px; gap: 10px;
+    pointer-events: none;
+  }
+  .sticky-glass-top > * { pointer-events: auto; }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+
+  /* Category Panorama */
+  .cat-panorama-wrap { overflow: hidden; width: 100%; margin: 2px 0 10px; touch-action: pan-y; }
+  .cat-panorama-track { display: flex; align-items: baseline; gap: 28px; will-change: transform; white-space: nowrap; }
+  .cat-pano-item {
+    font-size: clamp(50px, 15vw, 90px);
+    font-weight: 200; letter-spacing: -0.045em; line-height: 0.94;
+    color: var(--muted); opacity: 0.34; cursor: pointer; text-transform: lowercase; flex-shrink: 0;
+    touch-action: manipulation;
+  }
+  .cat-pano-item.active { color: var(--accent); opacity: 1; }
+
+  /* Sticky Segmented Toolbar */
+  .cat-toolbar-sticky {
+    position: sticky; top: 48px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px; pointer-events: none;
+  }
+  .cat-toolbar-sticky > * { pointer-events: auto; }
+  .seg-tabs {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(14px) saturate(200%);
+    -webkit-backdrop-filter: blur(14px) saturate(200%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight), var(--shadow);
+  }
+  .tab {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    padding: 6px 13px; border-radius: 999px; cursor: pointer;
+    touch-action: manipulation; transition: background 0.18s ease, color 0.18s ease;
+  }
+  .tab.active { background: var(--text); color: var(--bg); }
+  html[data-mode="glass"] .seg-tabs .tab.active { background: rgba(255,255,255,0.28); color: #fff; }
+  .tool-icons { display: flex; align-items: center; gap: 7px; }
+
+  .search-bar { display: none; margin-bottom: 12px; }
+  .search-bar.open { display: block; }
+  .search-bar input {
+    width: 100%; border-radius: 16px; padding: 11px 15px; font-size: 14px; outline: none;
+    background: var(--glass-strong);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border); color: var(--text);
+  }
+  .color-palette {
+    display: none; grid-template-columns: repeat(6, 1fr); gap: 10px;
+    border-radius: 20px; padding: 12px; margin-bottom: 12px;
+    background: var(--glass-strong); border: 1px solid var(--glass-border);
+  }
+  .color-palette.open { display: grid; }
+  .swatch { aspect-ratio: 1 / 1; border-radius: 999px; border: 2px solid transparent; cursor: pointer; }
+  .swatch.selected { border-color: var(--text); transform: scale(1.1); }
+
+  /* Upload Progress Pill */
+  .upload-pill {
+    position: fixed; top: calc(64px + var(--sat)); left: 50%; transform: translateX(-50%);
+    z-index: 120; padding: 8px 16px; border-radius: 999px;
+    background: var(--glass-strong); border: 1px solid var(--accent);
+    box-shadow: var(--shadow); font-size: 12px; font-weight: 600;
+    display: none; align-items: center; gap: 10px;
+  }
+  .upload-pill.open { display: inline-flex; }
+  .upload-bar { width: 72px; height: 5px; border-radius: 99px; background: rgba(128,128,128,0.25); overflow: hidden; }
+  .upload-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.12s linear; }
+
+  /* Contextual Selection Top Bar */
+  .sel-top-bar {
+    position: fixed; top: calc(12px + var(--sat)); left: calc(14px + var(--sal)); right: calc(14px + var(--sar));
+    z-index: 95; height: 52px; padding: 0 10px 0 12px; border-radius: 999px;
+    background: var(--glass-strong);
+    backdrop-filter: blur(22px) saturate(200%); -webkit-backdrop-filter: blur(22px) saturate(200%);
+    border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight), 0 12px 32px rgba(0,0,0,0.28);
+    display: flex; align-items: center; justify-content: space-between;
+    transform: translate3d(0, -140%, 0); opacity: 0; pointer-events: none;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+  .sel-top-bar.open { transform: translate3d(0,0,0); opacity: 1; pointer-events: auto; }
+  .sel-left { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .sel-actions { display: flex; align-items: center; gap: 6px; }
+  .sel-icon-btn { width: 36px; height: 36px; border-radius: 999px; }
+  .sel-icon-btn svg { width: 17px; height: 17px; pointer-events: none; position: relative; z-index: 1; }
+  .sel-icon-btn.wa { color: #25d366; border-color: rgba(37,211,102,0.38); background: rgba(37,211,102,0.12); }
+  .sel-icon-btn.del { color: #ff453a; border-color: rgba(255,69,58,0.38); background: rgba(255,69,58,0.12); }
+
+  /* Photo Grid (2, 3, or 4 columns) */
+  .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding-bottom: 24px; }
+  .photo-grid.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .photo-grid.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .photo-card {
+    position: relative; border-radius: 20px; overflow: hidden;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight), 0 6px 18px rgba(15, 18, 35, 0.08);
+    user-select: none; cursor: pointer; touch-action: manipulation;
+    transform: translate3d(0,0,0);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .photo-grid.cols-4 .photo-card { border-radius: 12px; }
+  .photo-grid.cols-4 .photo-meta { display: none; }
+  .photo-card:active { transform: scale(0.96); }
+  .photo-card.selected-card {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent), 0 8px 20px rgba(255,45,85,0.22);
+    transform: scale(0.96);
+  }
+  .photo-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; pointer-events: none; background: rgba(128,128,128,0.10); }
+  .photo-meta {
+    padding: 7px 10px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; font-weight: 500; color: var(--muted); gap: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .dom-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+  .fav-badge { color: var(--accent); }
+  .rep-badge { font-size: 10px; opacity: 0.8; margin-left: 3px; }
+
+  .select-circle {
+    position: absolute; top: 8px; right: 8px; z-index: 5;
+    width: 22px; height: 22px; border-radius: 999px;
+    background: rgba(0, 0, 0, 0.42);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    display: none; align-items: center; justify-content: center; pointer-events: none;
+  }
+  .photo-grid.selecting .select-circle { display: flex; }
+  .photo-card.selected-card .select-circle { background: var(--accent); border-color: var(--accent); }
+  .select-circle svg { width: 13px; height: 13px; color: #fff; opacity: 0; }
+  .photo-card.selected-card .select-circle svg { opacity: 1; }
+
+  .grid-sentinel { width: 100%; height: 32px; grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); }
+  .empty-state { grid-column: 1 / -1; text-align: center; padding: 52px 20px; color: var(--muted); font-size: 14px; }
+
+  /* Settings Sheet */
+  .settings-modal {
+    display: none; position: fixed; inset: 0; background: var(--overlay);
+    backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
+    z-index: 1100; flex-direction: column;
+    padding: calc(18px + var(--sat)) calc(16px + var(--sar)) calc(24px + var(--sab)) calc(16px + var(--sal));
+    overflow-y: auto;
+  }
+  .settings-modal.open { display: flex; }
+  .settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .settings-title { font-size: 36px; font-weight: 200; color: var(--accent); letter-spacing: -1.4px; text-transform: lowercase; }
+  .settings-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 15px; margin-bottom: 10px; border-radius: 18px;
+    background: var(--glass); border: 1px solid var(--glass-border); gap: 12px;
+  }
+  .settings-label { font-size: 15px; font-weight: 500; text-transform: lowercase; }
+  .present-color-square { width: 34px; height: 34px; border-radius: 999px; background: var(--accent); border: 2px solid var(--text); cursor: pointer; }
+  .theme-12-grid { display: none; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 2px 0 12px; padding: 12px; border-radius: 20px; background: var(--glass); border: 1px solid var(--glass-border); }
+  .theme-12-grid.open { display: grid; }
+  .theme-swatch { aspect-ratio: 1 / 1; border-radius: 999px; cursor: pointer; border: 2px solid transparent; }
+  .theme-swatch.active { border-color: var(--text); transform: scale(1.06); }
+  .pill-btn { font-size: 12px; font-weight: 500; padding: 7px 13px; border-radius: 999px; }
+  .pill-btn.danger { color: #ff453a; border-color: rgba(255,69,58,0.38); }
+
+  /* Fullscreen Viewer */
+  .viewer {
+    display: none; position: fixed; inset: 0; background: var(--bg);
+    z-index: 999; flex-direction: column;
+    padding: calc(12px + var(--sat)) calc(14px + var(--sar)) calc(20px + var(--sab)) calc(14px + var(--sal));
+  }
+  .viewer.open { display: flex; }
+  .viewer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .viewer-cat-link {
+    background: transparent; border: none; color: var(--accent);
+    font-size: 26px; font-weight: 300; letter-spacing: -0.8px; padding: 0;
+    cursor: pointer; text-transform: lowercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .viewer-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; overflow: hidden; position: relative; }
+  .viewer-stage img { max-width: 100%; max-height: 58vh; border-radius: 16px; object-fit: contain; transition: transform 0.2s ease; }
+  .viewer-stage img.zoomed { transform: scale(2.0); cursor: grab; }
+  .viewer-counter { font-size: 11px; color: var(--muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .viewer-subrow { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .viewer-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .viewer-icon-bar { display: flex; align-items: center; gap: 10px; padding-top: 12px; }
+  .v-action {
+    flex: 1; height: 50px; border-radius: 18px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .v-action.wa { border-color: rgba(37,211,102,0.4); color: #25d366; background: rgba(37,211,102,0.10); }
+  .v-action.edit { border-color: rgba(255,45,85,0.4); color: var(--accent); background: rgba(255,45,85,0.10); }
+  .v-action svg { width: 21px; height: 21px; }
+
+  /* Side-by-Side Compare Modal */
+  .compare-modal {
+    display: none; position: fixed; inset: 0; background: var(--bg);
+    z-index: 1050; flex-direction: column;
+    padding: calc(14px + var(--sat)) calc(14px + var(--sar)) calc(20px + var(--sab)) calc(14px + var(--sal));
+  }
+  .compare-modal.open { display: flex; }
+  .compare-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; min-height: 0; }
+  .compare-pane { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: center; }
+  .compare-pane img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 16px; border: 1px solid var(--glass-border); }
+
+  /* Editor + Manual Crop */
+  .editor {
+    display: none; position: fixed; inset: 0; background: var(--bg);
+    z-index: 1200; flex-direction: column;
+    padding: calc(12px + var(--sat)) calc(14px + var(--sar)) calc(14px + var(--sab)) calc(14px + var(--sal));
+  }
+  .editor.open { display: flex; }
+  .editor-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .editor-title { font-size: 24px; font-weight: 300; color: var(--accent); text-transform: lowercase; }
+  .editor-top-btns { display: flex; gap: 8px; }
+  .ed-btn { background: var(--glass); border: 1px solid var(--glass-border); color: var(--text); padding: 8px 15px; border-radius: 999px; font-size: 13px; text-transform: lowercase; cursor: pointer; }
+  .ed-btn.save { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .editor-canvas-wrap { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; border-radius: 20px; background: var(--glass); border: 1px solid var(--glass-border); margin-bottom: 10px; overflow: hidden; touch-action: none; }
+  #editor-canvas { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #crop-box {
+    display: none; position: absolute; border: 2px solid #ffffff;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.52), 0 0 0 1.5px var(--accent);
+    cursor: move; z-index: 15; touch-action: none;
+  }
+  #crop-box.active { display: block; }
+  .crop-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(to right, rgba(255,255,255,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.28) 1px, transparent 1px);
+    background-size: 33.33% 33.33%;
+  }
+  .crop-handle {
+    position: absolute; width: 22px; height: 22px; border-radius: 999px;
+    background: #fff; border: 3px solid var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,0.45); touch-action: none;
+  }
+  .crop-handle[data-h="nw"] { left: -11px; top: -11px; }
+  .crop-handle[data-h="ne"] { right: -11px; top: -11px; }
+  .crop-handle[data-h="sw"] { left: -11px; bottom: -11px; }
+  .crop-handle[data-h="se"] { right: -11px; bottom: -11px; }
+  .editor-controls { display: flex; flex-direction: column; gap: 10px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-border); padding: 14px; }
+  .ed-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ed-label { font-size: 12px; color: var(--muted); width: 76px; text-transform: lowercase; }
+  .ed-slider { flex: 1; accent-color: var(--accent); }
+  .ed-val { font-size: 12px; width: 38px; text-align: right; }
+  .ed-chip { background: var(--glass); border: 1px solid var(--glass-border); color: var(--text); padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; text-transform: lowercase; }
+  .ed-chip.active { border-color: var(--accent); background: rgba(255,45,85,0.18); color: var(--accent); }
+  .ed-tabs { display: flex; gap: 14px; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px; }
+  .ed-tab { font-size: 13px; color: var(--muted); text-transform: lowercase; cursor: pointer; }
+  .ed-tab.active { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+  .ed-pane { display: none; flex-direction: column; gap: 8px; }
+  .ed-pane.active { display: flex; }
+
+  .toast {
+    position: fixed; bottom: calc(26px + var(--sab)); left: 50%; transform: translateX(-50%);
+    background: var(--glass-strong); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border); box-shadow: var(--shadow); color: var(--text);
+    padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 10px;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 1500;
+  }
+  .toast.show { opacity: 1; }
+  .toast.interactive { pointer-events: auto; }
+  .toast-undo { background: var(--accent); color: #fff; border: none; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer; }
+
+  /* === V16: TRUE TRANSPARENT IPHONE LIQUID GLASS + STICKY GLASS CATEGORIES === */
+  .start-top-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin: 4px 0 16px;
+  }
+  .start-top-row .start-header { margin: 0; }
+  .start-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+
+  /* Remove old 48px right clearance since theme button is now cleanly inside nav-right */
+  .sticky-glass-top {
+    padding: 2px 0 8px 0 !important;
+    top: 0 !important;
+  }
+
+  /* Transparent Crystal-Clear iPhone Glass Override */
+  html[data-mode="light"] {
+    --glass: rgba(255, 255, 255, 0.34);
+    --glass-strong: rgba(255, 255, 255, 0.58);
+    --glass-border: rgba(255, 255, 255, 0.78);
+  }
+  html[data-mode="dark"] {
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-strong: rgba(20, 20, 28, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.18);
+  }
+
+  /* Sticky Category Panorama that morphs into a Transparent Liquid Glass Capsule when photos scroll underneath */
+  .cat-panorama-wrap {
+    position: sticky;
+    top: 46px;
+    z-index: 33;
+    border-radius: 26px;
+    padding: 4px 10px;
+    margin: 0 -4px 8px;
+    border: 1px solid transparent;
+    transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, padding 0.24s ease;
+  }
+  #cat-view.scrolled .cat-panorama-wrap {
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(240%) contrast(1.04);
+    -webkit-backdrop-filter: blur(18px) saturate(240%) contrast(1.04);
+    border-color: var(--glass-border);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -1.5px 2px rgba(15, 20, 40, 0.08),
+      inset 2px 0 3px rgba(56, 189, 248, 0.16),
+      inset -2px 0 3px rgba(255, 45, 85, 0.14),
+      0 10px 28px rgba(15, 18, 35, 0.10);
+    padding: 6px 14px;
+  }
+  #cat-view.scrolled .cat-pano-item {
+    font-size: clamp(28px, 8vw, 40px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  /* Toolbar sits cleanly right below the sticky glass category bar */
+  .cat-toolbar-sticky {
+    top: 102px !important;
+    transition: top 0.24s ease;
+  }
+  #cat-view.scrolled .cat-toolbar-sticky {
+    top: 100px !important;
+  }
+
+  /* Floating Scroll-to-Top Glass Button */
+  .scroll-top-btn {
+    position: fixed;
+    right: calc(16px + var(--sar));
+    bottom: calc(22px + var(--sab));
+    z-index: 45;
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.85);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .scroll-top-btn.show {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+  }
+
+</style>
+</head>
+<body>
+
+
+  <div id="upload-pill" class="upload-pill">
+    <span id="upload-text">Saving 0/0</span>
+    <div class="upload-bar"><div id="upload-fill" class="upload-bar-fill"></div></div>
+  </div>
+
+  <!-- Long-Press Selection Bar -->
+  <div id="sel-top-bar" class="sel-top-bar">
+    <div class="sel-left">
+      <button class="sel-icon-btn" id="btn-sel-cancel" title="Cancel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <span id="sel-count">0</span>
+    </div>
+    <div class="sel-actions">
+      <button class="sel-icon-btn" id="btn-sel-compare" title="Compare 2 Photos" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
+      </button>
+      <button class="sel-icon-btn" id="btn-sel-repeat" title="Toggle Repeat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+      <button class="sel-icon-btn" id="btn-sel-move" title="Move Category">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="sel-icon-btn wa" id="btn-sel-wa" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.92 11.92 0 0 0 5.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42z"/></svg>
+      </button>
+      <button class="sel-icon-btn del" id="btn-sel-del" title="Delete">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <section id="start-screen" class="screen">
+    <div class="start-top-row">
+      <div class="start-header" id="start-header">my designs</div>
+      <div class="start-top-actions">
+        <button class="circle-btn theme-toggle-btn" title="Tap: Light/Glass/Dark · Hold: Settings" aria-label="Theme Mode"></button>
+      </div>
+    </div>
+    <div id="category-tiles" class="tiles-grid"></div>
+  </section>
+
+  <!-- CATEGORY / GALLERY SCREEN -->
+  <section id="cat-view" class="screen">
+    <div class="sticky-glass-top">
+      <button class="circle-btn" id="btn-back-start" title="Back" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="nav-right">
+        <button class="circle-btn" id="btn-grid-cols" title="2 / 3 / 4 Columns" aria-label="Grid Columns">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+        <button class="circle-btn theme-toggle-btn" title="Tap: Light/Glass/Dark · Hold: Settings" aria-label="Theme Mode"></button>
+        <button class="circle-btn primary-plus" id="btn-add-gallery" title="Add from Gallery" aria-label="Add Photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <input type="file" id="file-input" accept="image/*" multiple style="display:none;" />
+      </div>
+    </div>
+
+    <div class="cat-panorama-wrap" id="cat-pano-wrap">
+      <div class="cat-panorama-track" id="cat-pano-track"></div>
+    </div>
+
+    <div class="cat-toolbar-sticky">
+      <div class="seg-tabs">
+        <span class="tab active" data-filter="all">All</span>
+        <span class="tab" data-filter="fav">Fav</span>
+        <span class="tab" data-filter="repeats">Repeats</span>
+      </div>
+      <div class="tool-icons">
+        <button class="circle-btn" id="btn-search-toggle" title="Search" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="circle-btn" id="btn-color-toggle" title="Color Filter" aria-label="Color Filter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="14.5" cy="9" r="1.2" fill="currentColor"/><circle cx="15.5" cy="14" r="1.2" fill="currentColor"/></svg>
+        </button>
+        <button class="circle-btn" id="btn-sort-toggle" title="Sort" aria-label="Sort">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M7 12h10M11 18h2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="search-bar" class="search-bar">
+      <input type="search" id="search-input" placeholder="Search code, title, or note..." />
+    </div>
+
+    <div id="color-palette" class="color-palette"></div>
+    <div id="photo-grid" class="photo-grid"></div>
+    <button class="circle-btn scroll-top-btn" id="btn-scroll-top" title="Back to Top" aria-label="Scroll to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+  </section>
+
+  <!-- SETTINGS -->
+  <div id="modal-settings" class="settings-modal">
+    <div class="settings-head">
+      <div class="settings-title">settings</div>
+      <button class="pill-btn" id="btn-close-settings">done</button>
+    </div>
+    <div class="settings-row">
+      <span class="settings-label">accent color</span>
+      <button class="present-color-square" id="btn-present-color"></button>
+    </div>
+    <div class="theme-12-grid" id="theme-12-grid"></div>
+    <div class="settings-row">
+      <span class="settings-label">new category</span>
+      <button class="pill-btn" id="btn-add-cat">+ add</button>
+    </div>
+    <div class="settings-row">
+      <span class="settings-label">backup metadata</span>
+      <button class="pill-btn" id="btn-export-json">export json</button>
+    </div>
+    <div class="settings-row">
+      <span class="settings-label">restore backup</span>
+      <button class="pill-btn" id="btn-import-json">import json</button>
+      <input type="file" id="json-input" accept="application/json" style="display:none;" />
+    </div>
+    <div class="settings-row">
+      <span class="settings-label">engine &amp; storage</span>
+      <span id="storage-info" style="font-size:12px;color:var(--muted);text-align:right;">—</span>
+    </div>
+    <div class="settings-row">
+      <span class="settings-label">ram blob cache</span>
+      <button class="pill-btn" id="btn-clear-ram">flush ram</button>
+    </div>
+  </div>
+
+  <!-- COMPARE 2 DESIGNS -->
+  <div id="modal-compare" class="compare-modal">
+    <div class="viewer-top">
+      <span class="viewer-cat-link">compare</span>
+      <button class="pill-btn" id="btn-close-compare">close</button>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-pane"><img id="cmp-img-1" src="" alt="" /><span id="cmp-lbl-1" style="font-size:12px;color:var(--muted);"></span></div>
+      <div class="compare-pane"><img id="cmp-img-2" src="" alt="" /><span id="cmp-lbl-2" style="font-size:12px;color:var(--muted);"></span></div>
+    </div>
+  </div>
+
+  <!-- VIEWER -->
+  <div id="modal-viewer" class="viewer">
+    <div class="viewer-top">
+      <button class="viewer-cat-link" id="btn-viewer-cat">marvel &amp; dc</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="pill-btn" id="btn-viewer-slide" title="Auto Slideshow">▶ play</button>
+        <button class="pill-btn" id="btn-close-viewer">close</button>
+      </div>
+    </div>
+    <div class="viewer-stage">
+      <img id="viewer-img" src="" alt="Design preview" />
+      <div class="viewer-counter" id="viewer-counter"></div>
+      <div class="viewer-subrow">
+        <span id="viewer-caption" title="Tap to rename" style="cursor:pointer;"></span>
+        <div class="viewer-chips">
+          <button class="pill-btn" id="btn-viewer-fav">☆ fav</button>
+          <button class="pill-btn" id="btn-viewer-rep">↻ repeat</button>
+          <button class="pill-btn" id="btn-viewer-copy">copy id</button>
+          <button class="pill-btn" id="btn-viewer-dup">duplicate</button>
+          <button class="pill-btn" id="btn-viewer-note">note</button>
+          <button class="pill-btn" id="btn-viewer-move">move cat</button>
+          <button class="pill-btn" id="btn-viewer-restore">undo edit</button>
+          <button class="pill-btn danger" id="btn-viewer-del">delete</button>
+        </div>
+      </div>
+    </div>
+    <div class="viewer-icon-bar">
+      <button class="v-action wa" id="btn-viewer-wa" title="WhatsApp Share">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.92 11.92 0 0 0 5.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42z"/></svg>
+      </button>
+      <button class="v-action" id="btn-viewer-download" title="Download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 19h16"/></svg>
+      </button>
+      <button class="v-action edit" id="btn-viewer-edit" title="Edit Photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- EDITOR -->
+  <div id="modal-editor" class="editor">
+    <div class="editor-top">
+      <div class="editor-title">edit photo</div>
+      <div class="editor-top-btns">
+        <button class="ed-btn" id="btn-ed-cancel">cancel</button>
+        <button class="ed-btn save" id="btn-ed-save">save</button>
+      </div>
+    </div>
+    <div class="editor-canvas-wrap" id="editor-canvas-wrap">
+      <canvas id="editor-canvas"></canvas>
+      <div id="crop-box" aria-label="Manual Crop Box">
+        <div class="crop-grid-lines"></div>
+        <div class="crop-handle" data-h="nw"></div>
+        <div class="crop-handle" data-h="ne"></div>
+        <div class="crop-handle" data-h="sw"></div>
+        <div class="crop-handle" data-h="se"></div>
+      </div>
+    </div>
+    <div class="editor-controls">
+      <div class="ed-tabs">
+        <span class="ed-tab active" data-edtab="adjust">adjust</span>
+        <span class="ed-tab" data-edtab="looks">looks</span>
+        <span class="ed-tab" data-edtab="crop">crop</span>
+        <span class="ed-tab" data-edtab="size">size</span>
+        <span class="ed-tab" data-edtab="rotate">rotate</span>
+      </div>
+      <div class="ed-pane active" id="ed-pane-adjust">
+        <div class="ed-row"><span class="ed-label">brightness</span><input type="range" class="ed-slider" id="ed-bright" min="40" max="180" value="100" /><span class="ed-val" id="ed-bright-val">100%</span></div>
+        <div class="ed-row"><span class="ed-label">contrast</span><input type="range" class="ed-slider" id="ed-contrast" min="40" max="180" value="100" /><span class="ed-val" id="ed-contrast-val">100%</span></div>
+        <div class="ed-row"><span class="ed-label">color</span><input type="range" class="ed-slider" id="ed-sat" min="0" max="200" value="100" /><span class="ed-val" id="ed-sat-val">100%</span></div>
+        <div class="ed-row"><button class="ed-chip" id="btn-ed-reset">reset all</button></div>
+      </div>
+      <div class="ed-pane" id="ed-pane-looks">
+        <div class="ed-row">
+          <button class="ed-chip active" data-look="none">normal</button>
+          <button class="ed-chip" data-look="vivid">vivid</button>
+          <button class="ed-chip" data-look="matte">matte</button>
+          <button class="ed-chip" data-look="bw">b&amp;w</button>
+          <button class="ed-chip" data-look="wash">fade</button>
+        </div>
+      </div>
+      <div class="ed-pane" id="ed-pane-crop">
+        <div class="ed-row">
+          <button class="ed-chip active" data-crop="orig">original</button>
+          <button class="ed-chip" data-crop="free">manual</button>
+          <button class="ed-chip" data-crop="1:1">1:1</button>
+          <button class="ed-chip" data-crop="4:5">4:5</button>
+          <button class="ed-chip" data-crop="3:4">3:4</button>
+          <button class="ed-chip" data-crop="16:9">16:9</button>
+        </div>
+      </div>
+      <div class="ed-pane" id="ed-pane-size">
+        <div class="ed-row"><span class="ed-label">quality/size</span><input type="range" class="ed-slider" id="ed-scale" min="30" max="100" value="100" /><span class="ed-val" id="ed-scale-val">100%</span></div>
+      </div>
+      <div class="ed-pane" id="ed-pane-rotate">
+        <div class="ed-row">
+          <button class="ed-chip" id="btn-rot-left">↺ 90°</button>
+          <button class="ed-chip" id="btn-rot-right">↻ 90°</button>
+          <button class="ed-chip" id="btn-flip-h">⇄ flip h</button>
+          <button class="ed-chip" id="btn-flip-v">⇅ flip v</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+<script>
+/* ============================================================================
+   REAL 50,000-PHOTO ARCHITECTURE:
+   1. IndexedDB 3-Store Engine (meta + thumbs + originals) — zero localStorage bloat
+   2. LRU Blob URL Cache (auto-revokes off-screen URLs so RAM stays < 40 MB)
+   3. Async Thumbnail Generator (320px fast WebP/JPEG for 120fps grid scrolling)
+   4. Chunked Infinite Scroll (IntersectionObserver, 24 cards/page)
+   5. Concurrency-Limited Upload Queue (never freezes UI on 32–500 photo batches)
+   ============================================================================ */
+
+const PALETTE_12 = [
+  { name: 'Rose', hex: '#ff2d55' }, { name: 'Red', hex: '#e50914' }, { name: 'Orange', hex: '#f97316' },
+  { name: 'Gold', hex: '#eab308' }, { name: 'Lime', hex: '#84cc16' }, { name: 'Emerald', hex: '#10b981' },
+  { name: 'Teal', hex: '#0d9488' }, { name: 'Cyan', hex: '#06b6d4' }, { name: 'Blue', hex: '#2563eb' },
+  { name: 'Indigo', hex: '#6366f1' }, { name: 'Purple', hex: '#9333ea' }, { name: 'Pink', hex: '#ec4899' }
+];
+const DEFAULT_CATS = ['marvel & dc','band & pop','cartoon','web series','movies','anime','number','f1 & moto','vintage','repeat'];
+const DARK_TILE_CATS = new Set(['band & pop','movies','f1 & moto']);
+const SORT_MODES = ['newest', 'oldest', 'date', 'name'];
+const PAGE_SIZE = 24;
+const MAX_LRU_URLS = 160;
+
+// --- ENGINE 1: IndexedDB 3-Store Vault (50,000+ capacity) ---
+const VaultDB = (() => {
+  const DB_NAME = 'MyDesignsVault_v2';
+  const DB_VER = 1;
+  let _db = null;
+
+  function open() {
+    if (_db) return Promise.resolve(_db);
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VER);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('meta')) {
+          const ms = db.createObjectStore('meta', { keyPath: 'uid' });
+          ms.createIndex('by_cat', 'cat', { unique: false });
+          ms.createIndex('by_date', 'date', { unique: false });
+        }
+        if (!db.objectStoreNames.contains('thumbs')) db.createObjectStore('thumbs');
+        if (!db.objectStoreNames.contains('originals')) db.createObjectStore('originals');
+      };
+      req.onsuccess = () => { _db = req.result; resolve(_db); };
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function putDesign(meta, thumbBlob, origBlob) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(['meta', 'thumbs', 'originals'], 'readwrite');
+      tx.objectStore('meta').put(meta);
+      if (thumbBlob) tx.objectStore('thumbs').put(thumbBlob, meta.uid);
+      if (origBlob) tx.objectStore('originals').put(origBlob, meta.uid);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function putMetaOnly(meta) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(['meta'], 'readwrite');
+      tx.objectStore('meta').put(meta);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function deleteDesigns(uids) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(['meta', 'thumbs', 'originals'], 'readwrite');
+      for (const uid of uids) {
+        tx.objectStore('meta').delete(uid);
+        tx.objectStore('thumbs').delete(uid);
+        tx.objectStore('originals').delete(uid);
+      }
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function getAllMeta() {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(['meta'], 'readonly');
+      const req = tx.objectStore('meta').getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function getBlob(storeName, uid) {
+    const db = await open();
+    return new Promise(resolve => {
+      const tx = db.transaction([storeName], 'readonly');
+      const req = tx.objectStore(storeName).get(uid);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  return { open, putDesign, putMetaOnly, deleteDesigns, getAllMeta, getBlob };
+})();
+
+// --- ENGINE 2: LRU Blob URL RAM Manager ---
+const BlobLRU = (() => {
+  const map = new Map();
+  function get(key) {
+    if (!map.has(key)) return null;
+    const val = map.get(key);
+    map.delete(key);
+    map.set(key, val);
+    return val;
+  }
+  function set(key, blob) {
+    if (map.has(key)) return map.get(key);
+    const url = URL.createObjectURL(blob);
+    map.set(key, url);
+    if (map.size > MAX_LRU_URLS) {
+      const oldestKey = map.keys().next().value;
+      const oldestUrl = map.get(oldestKey);
+      map.delete(oldestKey);
+      try { URL.revokeObjectURL(oldestUrl); } catch (e) {}
+    }
+    return url;
+  }
+  function drop(key) {
+    if (!map.has(key)) return;
+    try { URL.revokeObjectURL(map.get(key)); } catch (e) {}
+    map.delete(key);
+  }
+  function clear() {
+    for (const url of map.values()) { try { URL.revokeObjectURL(url); } catch (e) {} }
+    map.clear();
+  }
+  return { get, set, drop, clear, size: () => map.size };
+})();
+
+// --- ENGINE 3: Fast Thumbnail & Dominant Color Processor ---
+function hexToRgb(hex) {
+  const c = (hex || '#ff2d55').replace('#', '');
+  const n = parseInt(c, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function colorDist(h1, h2) {
+  const [r1,g1,b1] = hexToRgb(h1), [r2,g2,b2] = hexToRgb(h2);
+  return Math.hypot(r1-r2, g1-g2, b1-b2);
+}
+function extractDominantFromCanvas(canvas) {
+  try {
+    const c = document.createElement('canvas'), ctx = c.getContext('2d', { willReadFrequently: true });
+    c.width = 16; c.height = 16;
+    ctx.drawImage(canvas, 0, 0, 16, 16);
+    const data = ctx.getImageData(0, 0, 16, 16).data;
+    let r = 0, g = 0, b = 0, count = 0;
+    for (let i = 0; i < data.length; i += 16) { r += data[i]; g += data[i+1]; b += data[i+2]; count++; }
+    const avgHex = '#' + [r/count, g/count, b/count].map(v => Math.round(v).toString(16).padStart(2,'0')).join('');
+    let best = PALETTE_12[0].hex, bestD = Infinity;
+    for (const p of PALETTE_12) { const d = colorDist(avgHex, p.hex); if (d < bestD) { bestD = d; best = p.hex; } }
+    return best;
+  } catch (e) { return '#ff2d55'; }
+}
+
+async function createThumbAndColor(blob) {
+  let bmp = null;
+  try {
+    if (window.createImageBitmap) {
+      bmp = await createImageBitmap(blob);
+    }
+  } catch (e) {}
+  if (!bmp) {
+    bmp = await new Promise((resolve, reject) => {
+      const img = new Image();
+      const u = URL.createObjectURL(blob);
+      img.onload = () => { URL.revokeObjectURL(u); resolve(img); };
+      img.onerror = err => { URL.revokeObjectURL(u); reject(err); };
+      img.src = u;
+    });
+  }
+  const w = bmp.width || bmp.naturalWidth || 400;
+  const h = bmp.height || bmp.naturalHeight || 400;
+  const maxDim = 340;
+  const scale = Math.min(1, maxDim / Math.max(w, h));
+  const tw = Math.max(60, Math.round(w * scale));
+  const th = Math.max(60, Math.round(h * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = tw; canvas.height = th;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(bmp, 0, 0, tw, th);
+  if (bmp.close) bmp.close();
+  const color = extractDominantFromCanvas(canvas);
+  const thumbBlob = await new Promise(res => canvas.toBlob(b => res(b || blob), 'image/jpeg', 0.78));
+  return { thumbBlob, color };
+}
+
+function dataUrlToBlob(dataUrl) {
+  try {
+    if (!dataUrl || !dataUrl.startsWith('data:')) return null;
+    if (dataUrl.startsWith('data:image/svg+xml')) {
+      const idx = dataUrl.indexOf(',');
+      const svgText = decodeURIComponent(dataUrl.slice(idx + 1));
+      return new Blob([svgText], { type: 'image/svg+xml' });
+    }
+    const parts = dataUrl.split(',');
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+    const bin = atob(parts[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  } catch (e) { return null; }
+}
+
+// --- APP STATE (Metadata only in memory — handles 50,000+ items easily!) ---
+let CATEGORIES = JSON.parse(localStorage.getItem('pv_cats_v2') || 'null') || DEFAULT_CATS.slice();
+let state = {
+  designs: [], // lightweight metadata objects only: { uid, id, cat, title, note, color, fav, repeat, date, hasOrig }
+  currentCat: CATEGORIES[0],
+  filterTab: 'all',
+  selectedColor: null,
+  sortIndex: 0,
+  searchQuery: '',
+  viewerItem: null,
+  mode: localStorage.getItem('pv_mode') || 'light',
+  accent: localStorage.getItem('pv_accent') || '#ff2d55',
+  colsMode: 2, // 2, 3, or 4
+  selectMode: false,
+  selectedUids: new Set()
+};
+
+let currentFiltered = [];
+let renderedCount = 0;
+let gridObserver = null;
+
+function makeUid() {
+  return 'd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+function showToast(msg, undoFn = null) {
+  const t = document.getElementById('toast');
+  t.innerHTML = '';
+  const span = document.createElement('span');
+  span.textContent = msg;
+  t.appendChild(span);
+  if (typeof undoFn === 'function') {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toast-undo';
+    btn.textContent = 'undo';
+    btn.onclick = e => {
+      e.stopPropagation();
+      undoFn();
+      t.classList.remove('show', 'interactive');
+    };
+    t.appendChild(btn);
+    t.classList.add('interactive');
+  } else {
+    t.classList.remove('interactive');
+  }
+  t.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => t.classList.remove('show', 'interactive'), undoFn ? 4000 : 1300);
+}
+
+async function updateStorageInfo() {
+  const el = document.getElementById('storage-info');
+  if (!el) return;
+  let quotaTxt = '';
+  try {
+    if (navigator.storage && navigator.storage.estimate) {
+      const est = await navigator.storage.estimate();
+      const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
+      const quotaGB = ((est.quota || 0) / (1024 * 1024 * 1024)).toFixed(1);
+      quotaTxt = ` · ${usedMB} MB / ${quotaGB} GB`;
+    }
+  } catch (e) {}
+  el.textContent = `${state.designs.length.toLocaleString()} photos · RAM ${BlobLRU.size()}${quotaTxt}`;
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-mode', state.mode);
+  document.documentElement.style.setProperty('--accent', state.accent);
+  const iconSvg = state.mode === 'dark'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+    : state.mode === 'glass'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  document.querySelectorAll('.theme-toggle-btn').forEach(btn => { btn.innerHTML = iconSvg; });
+  const sq = document.getElementById('btn-present-color');
+  if (sq) sq.style.background = state.accent;
+  localStorage.setItem('pv_mode', state.mode);
+  localStorage.setItem('pv_accent', state.accent);
+}
+
+// Synced Day/Night/Glass buttons (Start + Category): single tap cycles mode, long-press opens Settings
+(function setupDayNight() {
+  document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+    let timer = null, didLong = false, pid = null;
+    btn.addEventListener('pointerdown', e => {
+      pid = e.pointerId; didLong = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => { didLong = true; openSettings(); }, 460);
+    });
+    const end = e => {
+      if (e.pointerId !== pid) return;
+      clearTimeout(timer); pid = null;
+      if (!didLong) {
+        const order = ['light', 'glass', 'dark'];
+        state.mode = order[(order.indexOf(state.mode) + 1) % order.length];
+        applyTheme();
+        showToast(state.mode === 'glass' ? 'liquid glass' : state.mode === 'light' ? 'day mode' : 'night mode');
+      }
+    };
+    btn.addEventListener('pointerup', end);
+    btn.addEventListener('pointercancel', () => { clearTimeout(timer); pid = null; });
+    btn.addEventListener('contextmenu', e => { e.preventDefault(); openSettings(); });
+  });
+})();
+
+function openSettings() {
+  renderTheme12(); updateStorageInfo();
+  document.getElementById('modal-settings').classList.add('open');
+}
+function closeSettings() {
+  document.getElementById('modal-settings').classList.remove('open');
+  document.getElementById('theme-12-grid').classList.remove('open');
+}
+function renderTheme12() {
+  const grid = document.getElementById('theme-12-grid');
+  grid.innerHTML = '';
+  PALETTE_12.forEach(p => {
+    const sw = document.createElement('button');
+    sw.type = 'button';
+    sw.className = 'theme-swatch' + (state.accent.toLowerCase() === p.hex.toLowerCase() ? ' active' : '');
+    sw.style.background = p.hex;
+    sw.onclick = () => { state.accent = p.hex; applyTheme(); renderTheme12(); showToast(p.name.toLowerCase()); };
+    grid.appendChild(sw);
+  });
+}
+document.getElementById('btn-close-settings').onclick = closeSettings;
+document.getElementById('btn-present-color').onclick = () => document.getElementById('theme-12-grid').classList.toggle('open');
+document.getElementById('btn-clear-ram').onclick = () => { BlobLRU.clear(); updateStorageInfo(); showToast('ram cache cleared'); };
+document.getElementById('btn-add-cat').onclick = () => {
+  const name = prompt('New category name:');
+  if (!name || !name.trim()) return;
+  const clean = name.trim().toLowerCase();
+  if (CATEGORIES.includes(clean)) { showToast('already exists'); return; }
+  CATEGORIES.push(clean);
+  localStorage.setItem('pv_cats_v2', JSON.stringify(CATEGORIES));
+  renderTiles();
+  showToast('added ' + clean);
+};
+
+// Export/Import JSON metadata backup
+document.getElementById('btn-export-json').onclick = () => {
+  const blob = new Blob([JSON.stringify({ mode: state.mode, accent: state.accent, cats: CATEGORIES, designs: state.designs })], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'my-designs-meta-backup.json'; a.click();
+  showToast('metadata exported');
+};
+const jsonInput = document.getElementById('json-input');
+document.getElementById('btn-import-json').onclick = () => jsonInput.click();
+jsonInput.onchange = e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try {
+      const data = JSON.parse(r.result);
+      if (Array.isArray(data.cats)) { CATEGORIES = data.cats; localStorage.setItem('pv_cats_v2', JSON.stringify(CATEGORIES)); }
+      if (data.mode) state.mode = data.mode;
+      if (data.accent) state.accent = data.accent;
+      if (Array.isArray(data.designs)) {
+        for (const item of data.designs) {
+          const uid = item.uid || makeUid();
+          const meta = { uid, id: item.id || uid.slice(-6), cat: item.cat || CATEGORIES[0], title: item.title || '', note: item.note || '', color: item.color || '#ff2d55', fav: !!item.fav, repeat: !!item.repeat, date: item.date || Date.now(), hasOrig: false };
+          if (item.src && item.src.startsWith('data:')) {
+            const b = dataUrlToBlob(item.src);
+            if (b) {
+              const { thumbBlob, color } = await createThumbAndColor(b);
+              meta.color = item.color || color;
+              await VaultDB.putDesign(meta, thumbBlob, b);
+            }
+          } else {
+            await VaultDB.putMetaOnly(meta);
+          }
+        }
+        state.designs = await VaultDB.getAllMeta();
+      }
+      applyTheme(); renderTiles(); renderGrid(); showToast('restored');
+    } catch (err) { showToast('invalid json'); }
+  };
+  r.readAsText(file); jsonInput.value = '';
+};
+
+// Async helper to load Thumbnail URL via LRU cache
+async function getThumbUrl(uid) {
+  const cached = BlobLRU.get('t_' + uid);
+  if (cached) return cached;
+  const blob = await VaultDB.getBlob('thumbs', uid);
+  if (blob) return BlobLRU.set('t_' + uid, blob);
+  const orig = await VaultDB.getBlob('originals', uid);
+  if (orig) return BlobLRU.set('t_' + uid, orig);
+  return '';
+}
+async function getOrigUrl(uid) {
+  const cached = BlobLRU.get('o_' + uid);
+  if (cached) return cached;
+  const blob = await VaultDB.getBlob('originals', uid);
+  if (blob) return BlobLRU.set('o_' + uid, blob);
+  return getThumbUrl(uid);
+}
+
+// --- START SCREEN TILES (Zero-lag single-tap) ---
+function renderTiles() {
+  const container = document.getElementById('category-tiles');
+  const counts = {};
+  const firstByCat = {};
+  for (const d of state.designs) {
+    counts[d.cat] = (counts[d.cat] || 0) + 1;
+    if (!firstByCat[d.cat]) firstByCat[d.cat] = d.uid;
+    if (d.repeat) {
+      counts['repeat'] = (counts['repeat'] || 0) + 1;
+      if (!firstByCat['repeat']) firstByCat['repeat'] = d.uid;
+    }
+  }
+  const frag = document.createDocumentFragment();
+  CATEGORIES.forEach(cat => {
+    const cnt = counts[cat] || 0;
+    const el = document.createElement('div');
+    el.className = 'tile' + (DARK_TILE_CATS.has(cat) ? ' dark-tile' : '');
+    el.dataset.cat = cat;
+    el.innerHTML = `<img class="tile-photo" alt="" decoding="async" /><div class="tile-scrim"></div><div class="tile-content"><div class="tile-count">${cnt}</div><div class="tile-name">${cat}</div></div>`;
+    el.addEventListener('click', () => openCategory(cat));
+    frag.appendChild(el);
+    const sampleUid = firstByCat[cat];
+    if (sampleUid) {
+      getThumbUrl(sampleUid).then(url => {
+        if (!url) return;
+        const img = el.querySelector('.tile-photo');
+        if (img) { img.src = url; img.classList.add('visible'); el.classList.add('has-photo'); }
+      });
+    }
+  });
+  container.replaceChildren(frag);
+}
+
+// --- CATEGORY PANORAMA (Instant tap + smooth swipe) ---
+let pano = { offset: 0, velocity: 0, raf: null, itemWidths: [], singleSetWidth: 1000 };
+function buildPanoTrack() {
+  const track = document.getElementById('cat-pano-track');
+  track.innerHTML = '';
+  [...CATEGORIES, ...CATEGORIES, ...CATEGORIES].forEach(cat => {
+    const span = document.createElement('span');
+    span.className = 'cat-pano-item'; span.textContent = cat; span.dataset.cat = cat;
+    span.addEventListener('click', e => {
+      e.stopPropagation();
+      pano.velocity = 0; cancelAnimationFrame(pano.raf);
+      centerPanoOnCat(cat, true);
+    });
+    track.appendChild(span);
+  });
+  requestAnimationFrame(() => { measurePano(); centerPanoOnCat(state.currentCat, false); });
+}
+function measurePano() {
+  const children = Array.from(document.getElementById('cat-pano-track').children);
+  pano.itemWidths = children.map(c => c.getBoundingClientRect().width + 28);
+  pano.singleSetWidth = pano.itemWidths.slice(0, CATEGORIES.length).reduce((a,b) => a+b, 0) || 1000;
+}
+function wrapOffset(x, setW) {
+  let out = x;
+  while (out > -setW * 0.5) out -= setW;
+  while (out < -setW * 1.5) out += setW;
+  return out;
+}
+function applyPanoTransform(updateCat = true) {
+  const track = document.getElementById('cat-pano-track');
+  const setW = pano.singleSetWidth || 1000;
+  pano.offset = wrapOffset(pano.offset, setW);
+  track.style.transform = `translate3d(${pano.offset}px,0,0)`;
+  const children = Array.from(track.children);
+  let bestEl = null, bestDist = Infinity, accum = 0;
+  for (let i = 0; i < children.length; i++) {
+    const d = Math.abs(accum + pano.offset);
+    if (d < bestDist) { bestDist = d; bestEl = children[i]; }
+    accum += pano.itemWidths[i] || 200;
+  }
+  children.forEach(c => c.classList.remove('active'));
+  if (bestEl) {
+    bestEl.classList.add('active');
+    const newCat = bestEl.dataset.cat;
+    if (updateCat && newCat !== state.currentCat) {
+      state.currentCat = newCat;
+      if (state.selectMode) exitSelectMode(false);
+      clearTimeout(window._panoTimer);
+      window._panoTimer = setTimeout(() => renderGrid(), 60);
+    }
+  }
+}
+function centerPanoOnCat(cat, animate) {
+  const idx = CATEGORIES.indexOf(cat);
+  if (idx < 0 || !pano.itemWidths.length) return;
+  const setW = pano.singleSetWidth || 1000;
+  let targetX = -setW;
+  for (let i = 0; i < idx; i++) targetX -= pano.itemWidths[i];
+  targetX = wrapOffset(targetX, setW);
+  cancelAnimationFrame(pano.raf);
+  clearTimeout(window._panoTimer);
+  state.currentCat = cat;
+  if (!animate) {
+    pano.offset = targetX; pano.velocity = 0;
+    applyPanoTransform(false); renderGrid(); return;
+  }
+  const step = () => {
+    let diff = targetX - pano.offset;
+    if (diff > setW * 0.5) diff -= setW;
+    if (diff < -setW * 0.5) diff += setW;
+    if (Math.abs(diff) < 1.2) {
+      pano.offset = targetX; pano.velocity = 0;
+      applyPanoTransform(false); renderGrid(); return;
+    }
+    pano.offset += diff * 0.24;
+    applyPanoTransform(false);
+    pano.raf = requestAnimationFrame(step);
+  };
+  step();
+}
+(function setupPanoSwipe() {
+  const wrap = document.getElementById('cat-pano-wrap');
+  let tracking = false, lastX = 0, lastTime = 0, moved = false;
+  wrap.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    cancelAnimationFrame(pano.raf);
+    tracking = true; moved = false; lastX = e.touches[0].clientX; lastTime = performance.now(); pano.velocity = 0;
+  }, { passive: true });
+  wrap.addEventListener('touchmove', e => {
+    if (!tracking || e.touches.length !== 1) return;
+    const x = e.touches[0].clientX, now = performance.now(), dt = Math.max(8, now - lastTime), dx = x - lastX;
+    if (Math.abs(dx) > 3) moved = true;
+    pano.offset += dx; pano.velocity = (dx / dt) * 16; lastX = x; lastTime = now; applyPanoTransform(true);
+  }, { passive: true });
+  wrap.addEventListener('touchend', () => {
+    if (!tracking || !moved) { tracking = false; return; }
+    tracking = false;
+    const glide = () => {
+      if (Math.abs(pano.velocity) < 0.35) { pano.velocity = 0; return; }
+      pano.offset += pano.velocity; pano.velocity *= 0.92; applyPanoTransform(true); pano.raf = requestAnimationFrame(glide);
+    };
+    pano.raf = requestAnimationFrame(glide);
+  }, { passive: true });
+})();
+
+function renderPalette() {
+  const pal = document.getElementById('color-palette');
+  pal.innerHTML = '';
+  PALETTE_12.forEach(p => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swatch' + (state.selectedColor === p.hex ? ' selected' : '');
+    btn.style.background = p.hex;
+    btn.onclick = () => { state.selectedColor = (state.selectedColor === p.hex) ? null : p.hex; renderPalette(); renderGrid(); };
+    pal.appendChild(btn);
+  });
+}
+
+// --- SELECTION MODE ---
+function updateSelBar() {
+  const bar = document.getElementById('sel-top-bar');
+  const grid = document.getElementById('photo-grid');
+  bar.classList.toggle('open', state.selectMode);
+  grid.classList.toggle('selecting', state.selectMode);
+  document.getElementById('sel-count').textContent = `${state.selectedUids.size} selected`;
+  document.getElementById('btn-sel-compare').style.display = state.selectedUids.size === 2 ? 'inline-flex' : 'none';
+}
+function enterSelectMode(uid) {
+  state.selectMode = true;
+  state.selectedUids.add(uid);
+  if (navigator.vibrate) navigator.vibrate(15);
+  updateSelBar();
+  syncSelectedCardClasses();
+}
+function exitSelectMode(rerender = false) {
+  if (!state.selectMode && state.selectedUids.size === 0) return;
+  state.selectMode = false;
+  state.selectedUids.clear();
+  updateSelBar();
+  if (rerender) renderGrid(); else syncSelectedCardClasses();
+}
+function syncSelectedCardClasses() {
+  document.querySelectorAll('#photo-grid .photo-card').forEach(c => {
+    c.classList.toggle('selected-card', state.selectedUids.has(c.dataset.uid));
+  });
+}
+
+document.getElementById('cat-view').addEventListener('click', e => {
+  if (!state.selectMode) return;
+  if (e.target.closest('.photo-card') || e.target.closest('.sel-top-bar') || e.target.closest('.circle-btn')) return;
+  exitSelectMode(false);
+});
+document.getElementById('btn-sel-cancel').onclick = () => exitSelectMode(false);
+
+document.getElementById('btn-sel-compare').onclick = async () => {
+  const uids = Array.from(state.selectedUids);
+  if (uids.length !== 2) return;
+  const d1 = state.designs.find(d => d.uid === uids[0]);
+  const d2 = state.designs.find(d => d.uid === uids[1]);
+  if (!d1 || !d2) return;
+  document.getElementById('cmp-img-1').src = await getOrigUrl(d1.uid);
+  document.getElementById('cmp-img-2').src = await getOrigUrl(d2.uid);
+  document.getElementById('cmp-lbl-1').textContent = d1.id;
+  document.getElementById('cmp-lbl-2').textContent = d2.id;
+  document.getElementById('modal-compare').classList.add('open');
+};
+document.getElementById('btn-close-compare').onclick = () => document.getElementById('modal-compare').classList.remove('open');
+
+document.getElementById('btn-sel-repeat').onclick = async () => {
+  for (const d of state.designs) {
+    if (state.selectedUids.has(d.uid)) { d.repeat = !d.repeat; await VaultDB.putMetaOnly(d); }
+  }
+  exitSelectMode(true); renderTiles(); showToast('repeat updated');
+};
+document.getElementById('btn-sel-move').onclick = async () => {
+  const target = prompt('Move to category:\n' + CATEGORIES.join(', '), state.currentCat);
+  if (!target) return;
+  const clean = target.trim().toLowerCase();
+  if (!CATEGORIES.includes(clean)) { showToast('invalid category'); return; }
+  for (const d of state.designs) {
+    if (state.selectedUids.has(d.uid)) { d.cat = clean; await VaultDB.putMetaOnly(d); }
+  }
+  exitSelectMode(true); renderTiles(); showToast('moved to ' + clean);
+};
+document.getElementById('btn-sel-del').onclick = async () => {
+  const uids = Array.from(state.selectedUids);
+  if (!uids.length) return;
+  if (!confirm(`Delete ${uids.length} selected photo(s)?`)) return;
+  const deletedRecords = [];
+  for (const uid of uids) {
+    const meta = state.designs.find(d => d.uid === uid);
+    const tb = await VaultDB.getBlob('thumbs', uid);
+    const ob = await VaultDB.getBlob('originals', uid);
+    if (meta) deletedRecords.push({ meta, tb, ob });
+    BlobLRU.drop('t_' + uid); BlobLRU.drop('o_' + uid);
+  }
+  state.designs = state.designs.filter(d => !state.selectedUids.has(d.uid));
+  await VaultDB.deleteDesigns(uids);
+  exitSelectMode(true); renderTiles(); updateStorageInfo();
+  showToast(`deleted ${uids.length}`, async () => {
+    for (const rec of deletedRecords) {
+      await VaultDB.putDesign(rec.meta, rec.tb, rec.ob);
+      state.designs.unshift(rec.meta);
+    }
+    renderGrid(); renderTiles(); updateStorageInfo(); showToast('restored');
+  });
+};
+document.getElementById('btn-sel-wa').onclick = async () => {
+  const items = state.designs.filter(d => state.selectedUids.has(d.uid));
+  if (!items.length) return;
+  if (items.length === 1) { await shareToWhatsApp(items[0]); exitSelectMode(false); return; }
+  const text = `My designs (${state.currentCat}): ` + items.map(i => i.id).join(', ');
+  try {
+    const files = [];
+    for (const it of items.slice(0, 10)) {
+      const b = await VaultDB.getBlob('originals', it.uid) || await VaultDB.getBlob('thumbs', it.uid);
+      if (b) files.push(new File([b], `${it.id}.jpg`, { type: b.type || 'image/jpeg' }));
+    }
+    if (files.length && navigator.canShare && navigator.canShare({ files })) {
+      await navigator.share({ title: 'My designs', text, files });
+      exitSelectMode(false); return;
+    }
+  } catch (e) {}
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  exitSelectMode(false);
+};
+
+// --- OPEN / CLOSE CATEGORY ---
+function openCategory(cat) {
+  state.currentCat = cat;
+  state.selectedColor = null;
+  exitSelectMode(false);
+  document.getElementById('start-screen').classList.add('behind');
+  document.getElementById('cat-view').classList.add('active');
+  document.getElementById('cat-view').scrollTop = 0;
+  buildPanoTrack();
+  renderPalette();
+  renderGrid();
+}
+function closeCategoryClean() {
+  exitSelectMode(false);
+  document.getElementById('cat-view').classList.remove('active');
+  document.getElementById('start-screen').classList.remove('behind');
+  renderTiles();
+}
+
+// --- ENGINE 4: Chunked Infinite Scroll Grid (24 items per chunk — handles 50,000+ smoothly) ---
+function computeFilteredList() {
+  let list = state.designs.filter(d => (state.currentCat === 'repeat') ? d.repeat : d.cat === state.currentCat);
+  if (state.filterTab === 'fav') list = list.filter(d => d.fav);
+  if (state.filterTab === 'repeats') list = list.filter(d => d.repeat);
+  if (state.selectedColor) list = list.filter(d => colorDist(d.color || '#ff2d55', state.selectedColor) < 115);
+  if (state.searchQuery.trim()) {
+    const q = state.searchQuery.trim().toLowerCase();
+    list = list.filter(d => d.id.toLowerCase().includes(q) || (d.title||'').toLowerCase().includes(q) || (d.note||'').toLowerCase().includes(q));
+  }
+  const mode = SORT_MODES[state.sortIndex];
+  if (mode === 'newest') list.sort((a,b) => b.date - a.date);
+  else if (mode === 'oldest') list.sort((a,b) => a.date - b.date);
+  else if (mode === 'name') list.sort((a,b) => a.id.localeCompare(b.id));
+  else if (mode === 'date') list.sort((a,b) => new Date(b.date).toISOString().slice(0,10).localeCompare(new Date(a.date).toISOString().slice(0,10)) || b.id.localeCompare(a.id));
+  return list;
+}
+
+function createPhotoCard(item) {
+  const card = document.createElement('div');
+  card.className = 'photo-card' + (state.selectedUids.has(item.uid) ? ' selected-card' : '');
+  card.dataset.uid = item.uid;
+  card.innerHTML = `
+    <div class="select-circle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <img decoding="async" alt="${item.id}" />
+    <div class="photo-meta">
+      <span>${item.id}${item.fav ? ' <span class="fav-badge">★</span>' : ''}${item.repeat ? '<span class="rep-badge">↻</span>' : ''}</span>
+      <span class="dom-dot" style="background:${item.color || '#ff2d55'}"></span>
+    </div>`;
+
+  const imgEl = card.querySelector('img');
+  getThumbUrl(item.uid).then(url => { if (url) imgEl.src = url; });
+
+  let pressTimer = null, longPressed = false, moved = false, sx = 0, sy = 0;
+  card.addEventListener('touchstart', e => {
+    longPressed = false; moved = false;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    pressTimer = setTimeout(() => {
+      if (!moved) { longPressed = true; enterSelectMode(item.uid); }
+    }, 380);
+  }, { passive: true });
+  card.addEventListener('touchmove', e => {
+    if (Math.hypot(e.touches[0].clientX - sx, e.touches[0].clientY - sy) > 10) {
+      moved = true; clearTimeout(pressTimer);
+    }
+  }, { passive: true });
+  card.addEventListener('touchend', () => clearTimeout(pressTimer));
+  card.addEventListener('touchcancel', () => clearTimeout(pressTimer));
+  card.addEventListener('contextmenu', e => { e.preventDefault(); enterSelectMode(item.uid); });
+
+  card.addEventListener('click', e => {
+    e.stopPropagation();
+    if (longPressed) { longPressed = false; return; }
+    if (state.selectMode) {
+      if (state.selectedUids.has(item.uid)) state.selectedUids.delete(item.uid);
+      else state.selectedUids.add(item.uid);
+      if (state.selectedUids.size === 0) exitSelectMode(false);
+      else { updateSelBar(); syncSelectedCardClasses(); }
+    } else {
+      openViewer(item);
+    }
+  });
+  return card;
+}
+
+function appendNextChunk() {
+  const grid = document.getElementById('photo-grid');
+  const oldSent = grid.querySelector('.grid-sentinel');
+  if (oldSent) oldSent.remove();
+
+  const slice = currentFiltered.slice(renderedCount, renderedCount + PAGE_SIZE);
+  if (!slice.length) return;
+  const frag = document.createDocumentFragment();
+  for (const item of slice) frag.appendChild(createPhotoCard(item));
+  renderedCount += slice.length;
+
+  if (renderedCount < currentFiltered.length) {
+    const sent = document.createElement('div');
+    sent.className = 'grid-sentinel';
+    sent.textContent = `Showing ${renderedCount} of ${currentFiltered.length.toLocaleString()}...`;
+    frag.appendChild(sent);
+    grid.appendChild(frag);
+    if (gridObserver) gridObserver.observe(sent);
+  } else {
+    grid.appendChild(frag);
+  }
+}
+
+function renderGrid() {
+  const grid = document.getElementById('photo-grid');
+  grid.classList.toggle('cols-3', state.colsMode === 3);
+  grid.classList.toggle('cols-4', state.colsMode === 4);
+  grid.classList.toggle('selecting', state.selectMode);
+  if (gridObserver) gridObserver.disconnect();
+
+  currentFiltered = computeFilteredList();
+  renderedCount = 0;
+  grid.innerHTML = '';
+
+  if (currentFiltered.length === 0) {
+    grid.innerHTML = '<div class="empty-state">No photos yet · tap <strong>+</strong> to add from gallery</div>';
+    return;
+  }
+
+  gridObserver = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) appendNextChunk();
+  }, { root: document.getElementById('cat-view'), rootMargin: '400px' });
+
+  appendNextChunk();
+}
+
+// --- ENGINE 5: Async Concurrency-Limited Gallery Upload Queue (32 or 500 photos with ZERO lag) ---
+const fileInput = document.getElementById('file-input');
+document.getElementById('btn-add-gallery').onclick = () => fileInput.click();
+fileInput.onchange = async e => {
+  const files = Array.from(e.target.files || []);
+  fileInput.value = '';
+  if (!files.length) return;
+
+  const pill = document.getElementById('upload-pill');
+  const txt = document.getElementById('upload-text');
+  const fill = document.getElementById('upload-fill');
+  pill.classList.add('open');
+  let done = 0;
+  const total = files.length;
+  const targetCat = state.currentCat === 'repeat' ? CATEGORIES[0] : state.currentCat;
+  const markRepeat = state.currentCat === 'repeat';
+
+  const CONCURRENCY = 3;
+  let idx = 0;
+  async function worker() {
+    while (idx < total) {
+      const f = files[idx++];
+      try {
+        const { thumbBlob, color } = await createThumbAndColor(f);
+        const uid = makeUid();
+        const id = f.name.replace(/\.[^.]+$/, '').slice(0, 14) || String(Date.now()).slice(-6);
+        const meta = { uid, id, cat: targetCat, title: f.name, note: '', color, fav: false, repeat: markRepeat, date: Date.now() - (total - done), hasOrig: false };
+        await VaultDB.putDesign(meta, thumbBlob, f);
+        state.designs.unshift(meta);
+      } catch (err) {}
+      done++;
+      txt.textContent = `Saving ${done}/${total}`;
+      fill.style.width = Math.round((done / total) * 100) + '%';
+      if (done % 6 === 0) renderGrid();
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, total) }, worker));
+  pill.classList.remove('open');
+  renderGrid();
+  renderTiles();
+  updateStorageInfo();
+  showToast(`added ${total} photo${total > 1 ? 's' : ''}`);
+};
+
+// Toolbar controls
+document.getElementById('btn-grid-cols').onclick = e => {
+  state.colsMode = state.colsMode === 2 ? 3 : state.colsMode === 3 ? 4 : 2;
+  e.currentTarget.classList.toggle('active', state.colsMode !== 2);
+  renderGrid();
+  showToast(`${state.colsMode}-column grid`);
+};
+document.getElementById('btn-search-toggle').onclick = e => {
+  const b = document.getElementById('search-bar');
+  b.classList.toggle('open');
+  e.currentTarget.classList.toggle('active');
+  if (b.classList.contains('open')) document.getElementById('search-input').focus();
+};
+let _searchT = null;
+document.getElementById('search-input').oninput = e => {
+  clearTimeout(_searchT);
+  const val = e.target.value;
+  _searchT = setTimeout(() => { state.searchQuery = val; renderGrid(); }, 110);
+};
+document.getElementById('btn-color-toggle').onclick = e => {
+  document.getElementById('color-palette').classList.toggle('open');
+  e.currentTarget.classList.toggle('active');
+};
+document.getElementById('btn-sort-toggle').onclick = () => {
+  state.sortIndex = (state.sortIndex + 1) % SORT_MODES.length;
+  showToast('sort: ' + SORT_MODES[state.sortIndex]);
+  renderGrid();
+};
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    state.filterTab = tab.dataset.filter;
+    renderGrid();
+  };
+});
+
+// --- VIEWER ---
+async function openViewer(item) {
+  state.viewerItem = item;
+  const img = document.getElementById('viewer-img');
+  img.classList.remove('zoomed');
+  img.src = await getThumbUrl(item.uid);
+  getOrigUrl(item.uid).then(u => { if (state.viewerItem && state.viewerItem.uid === item.uid && u) img.src = u; });
+  document.getElementById('btn-viewer-cat').textContent = item.cat || state.currentCat;
+  document.getElementById('viewer-caption').textContent = `${item.id}${item.note ? ' · ' + item.note : ''}`;
+  document.getElementById('btn-viewer-fav').textContent = item.fav ? '★ fav' : '☆ fav';
+  document.getElementById('btn-viewer-rep').textContent = item.repeat ? '↻ repeat ✓' : '↻ repeat';
+  document.getElementById('btn-viewer-restore').style.display = item.hasOrig ? 'inline-block' : 'none';
+  const idx = currentFiltered.findIndex(x => x.uid === item.uid);
+  document.getElementById('viewer-counter').textContent = idx >= 0 ? `${idx + 1} / ${currentFiltered.length}` : '';
+  document.getElementById('modal-viewer').classList.add('open');
+}
+function closeViewer() { document.getElementById('modal-viewer').classList.remove('open'); state.viewerItem = null; }
+
+async function shareToWhatsApp(item) {
+  const notePart = item.note ? ` | ${item.note}` : '';
+  const text = `My designs - ${item.id} (${item.cat}${notePart})`;
+  try {
+    const blob = await VaultDB.getBlob('originals', item.uid) || await VaultDB.getBlob('thumbs', item.uid);
+    if (blob && navigator.canShare) {
+      const file = new File([blob], `${item.id}.jpg`, { type: blob.type || 'image/jpeg' });
+      if (navigator.canShare({ files: [file] })) { await navigator.share({ title: item.id, text, files: [file] }); return; }
+    }
+  } catch (e) {}
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+}
+async function downloadItem(item) {
+  const url = await getOrigUrl(item.uid);
+  if (!url) return;
+  const a = document.createElement('a');
+  a.href = url; a.download = `${item.id}.jpg`;
+  document.body.appendChild(a); a.click(); a.remove(); showToast('downloaded');
+}
+
+document.getElementById('viewer-img').ondblclick = e => e.currentTarget.classList.toggle('zoomed');
+document.getElementById('btn-back-start').onclick = closeCategoryClean;
+document.getElementById('btn-close-viewer').onclick = closeViewer;
+document.getElementById('btn-viewer-cat').onclick = () => { if (!state.viewerItem) return; const cat = state.viewerItem.cat; closeViewer(); openCategory(cat); };
+document.getElementById('btn-viewer-wa').onclick = () => { if (state.viewerItem) shareToWhatsApp(state.viewerItem); };
+document.getElementById('btn-viewer-download').onclick = () => { if (state.viewerItem) downloadItem(state.viewerItem); };
+document.getElementById('btn-viewer-fav').onclick = async () => {
+  if (!state.viewerItem) return;
+  state.viewerItem.fav = !state.viewerItem.fav;
+  await VaultDB.putMetaOnly(state.viewerItem);
+  openViewer(state.viewerItem); renderGrid();
+};
+document.getElementById('btn-viewer-rep').onclick = async () => {
+  if (!state.viewerItem) return;
+  state.viewerItem.repeat = !state.viewerItem.repeat;
+  await VaultDB.putMetaOnly(state.viewerItem);
+  openViewer(state.viewerItem); renderGrid(); renderTiles();
+};
+document.getElementById('btn-viewer-copy').onclick = () => {
+  if (!state.viewerItem) return;
+  navigator.clipboard?.writeText(state.viewerItem.id).catch(()=>{});
+  showToast('copied ' + state.viewerItem.id);
+};
+document.getElementById('viewer-caption').onclick = async () => {
+  if (!state.viewerItem) return;
+  const newId = prompt('Rename design ID:', state.viewerItem.id);
+  if (newId && newId.trim()) {
+    state.viewerItem.id = newId.trim();
+    await VaultDB.putMetaOnly(state.viewerItem);
+    openViewer(state.viewerItem); renderGrid(); showToast('renamed');
+  }
+};
+document.getElementById('btn-viewer-dup').onclick = async () => {
+  if (!state.viewerItem) return;
+  const srcItem = state.viewerItem;
+  const tb = await VaultDB.getBlob('thumbs', srcItem.uid);
+  const ob = await VaultDB.getBlob('originals', srcItem.uid);
+  const copy = Object.assign({}, srcItem, { uid: makeUid(), id: srcItem.id + '-C', date: Date.now(), hasOrig: false });
+  await VaultDB.putDesign(copy, tb, ob);
+  state.designs.unshift(copy);
+  renderGrid(); renderTiles(); openViewer(copy); showToast('duplicated');
+};
+document.getElementById('btn-viewer-note').onclick = async () => {
+  if (!state.viewerItem) return;
+  const val = prompt('Note:', state.viewerItem.note || '');
+  if (val !== null) {
+    state.viewerItem.note = val.trim();
+    await VaultDB.putMetaOnly(state.viewerItem);
+    openViewer(state.viewerItem);
+  }
+};
+document.getElementById('btn-viewer-move').onclick = async () => {
+  if (!state.viewerItem) return;
+  const idx = CATEGORIES.indexOf(state.viewerItem.cat);
+  const next = CATEGORIES[(idx + 1) % CATEGORIES.length];
+  state.viewerItem.cat = next;
+  await VaultDB.putMetaOnly(state.viewerItem);
+  openViewer(state.viewerItem); renderGrid(); renderTiles(); showToast('moved to ' + next);
+};
+document.getElementById('btn-viewer-restore').onclick = async () => {
+  if (!state.viewerItem || !state.viewerItem.hasOrig) return;
+  const orig = await VaultDB.getBlob('originals', state.viewerItem.uid + '_bak');
+  if (!orig) return;
+  const { thumbBlob, color } = await createThumbAndColor(orig);
+  state.viewerItem.color = color; state.viewerItem.hasOrig = false;
+  await VaultDB.putDesign(state.viewerItem, thumbBlob, orig);
+  BlobLRU.drop('t_' + state.viewerItem.uid); BlobLRU.drop('o_' + state.viewerItem.uid);
+  openViewer(state.viewerItem); renderGrid(); showToast('original restored');
+};
+document.getElementById('btn-viewer-del').onclick = async () => {
+  if (!state.viewerItem) return;
+  if (!confirm(`Delete ${state.viewerItem.id}?`)) return;
+  const target = state.viewerItem;
+  const tb = await VaultDB.getBlob('thumbs', target.uid);
+  const ob = await VaultDB.getBlob('originals', target.uid);
+  state.designs = state.designs.filter(d => d.uid !== target.uid);
+  await VaultDB.deleteDesigns([target.uid]);
+  BlobLRU.drop('t_' + target.uid); BlobLRU.drop('o_' + target.uid);
+  closeViewer(); renderGrid(); renderTiles(); updateStorageInfo();
+  showToast('deleted', async () => {
+    await VaultDB.putDesign(target, tb, ob);
+    state.designs.unshift(target);
+    renderGrid(); renderTiles(); updateStorageInfo(); showToast('restored');
+  });
+};
+
+// Viewer swipe left/right
+(function setupViewerSwipe() {
+  const stage = document.querySelector('.viewer-stage');
+  let sx = 0, sy = 0;
+  stage.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || document.getElementById('viewer-img').classList.contains('zoomed')) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (!sx || !state.viewerItem || currentFiltered.length < 2) { sx = 0; return; }
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = 0;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      const idx = currentFiltered.findIndex(x => x.uid === state.viewerItem.uid);
+      if (idx < 0) return;
+      openViewer(currentFiltered[(idx + (dx < 0 ? 1 : -1) + currentFiltered.length) % currentFiltered.length]);
+    }
+  }, { passive: true });
+})();
+
+// --- PHOTO EDITOR WITH MANUAL CROP ---
+let ed = { item:null, img:null, bright:100, contrast:100, sat:100, look:'none', crop:'orig', freeRect:{x:0.1,y:0.1,w:0.8,h:0.8}, scale:100, rot:0, flipH:1, flipV:1 };
+function syncCropBoxOverlay() {
+  const box = document.getElementById('crop-box');
+  const canvas = document.getElementById('editor-canvas');
+  const wrap = document.getElementById('editor-canvas-wrap');
+  if (!box || !canvas || !wrap) return;
+  if (ed.crop !== 'free' || !ed.img) { box.classList.remove('active'); return; }
+  const cRect = canvas.getBoundingClientRect(), wRect = wrap.getBoundingClientRect();
+  if (!cRect.width || !cRect.height) return;
+  const r = ed.freeRect;
+  box.style.left = (cRect.left - wRect.left + r.x * cRect.width) + 'px';
+  box.style.top = (cRect.top - wRect.top + r.y * cRect.height) + 'px';
+  box.style.width = (r.w * cRect.width) + 'px';
+  box.style.height = (r.h * cRect.height) + 'px';
+  box.classList.add('active');
+}
+function renderEditorCanvas() {
+  if (!ed.img) return;
+  const canvas = document.getElementById('editor-canvas'), ctx = canvas.getContext('2d');
+  const iw = ed.img.naturalWidth || 600, ih = ed.img.naturalHeight || 600;
+  let sx = 0, sy = 0, sw = iw, sh = ih;
+  if (ed.crop !== 'orig' && ed.crop !== 'free') {
+    const [rw, rh] = ed.crop.split(':').map(Number), tr = rw/rh, sr = iw/ih;
+    if (sr > tr) { sw = Math.round(ih*tr); sx = Math.round((iw-sw)/2); } else { sh = Math.round(iw/tr); sy = Math.round((ih-sh)/2); }
+  }
+  const rs = ed.scale/100, rot90 = (Math.abs(ed.rot)%180)===90;
+  canvas.width = Math.max(120, Math.round((rot90?sh:sw)*rs));
+  canvas.height = Math.max(120, Math.round((rot90?sw:sh)*rs));
+  let extra = '';
+  if (ed.look === 'vivid') extra = ' saturate(145%) contrast(115%)';
+  if (ed.look === 'matte') extra = ' contrast(85%) brightness(106%)';
+  if (ed.look === 'bw') extra = ' grayscale(100%) contrast(120%)';
+  if (ed.look === 'wash') extra = ' sepia(22%) contrast(92%) brightness(108%)';
+  ctx.save(); ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.filter = `brightness(${ed.bright}%) contrast(${ed.contrast}%) saturate(${ed.sat}%)${extra}`;
+  ctx.translate(canvas.width/2, canvas.height/2); ctx.rotate(ed.rot*Math.PI/180); ctx.scale(ed.flipH, ed.flipV);
+  ctx.drawImage(ed.img, sx, sy, sw, sh, -Math.round(sw*rs)/2, -Math.round(sh*rs)/2, Math.round(sw*rs), Math.round(sh*rs));
+  ctx.restore();
+  requestAnimationFrame(syncCropBoxOverlay);
+}
+async function openEditor(item) {
+  ed = { item, img:null, bright:100, contrast:100, sat:100, look:'none', crop:'orig', freeRect:{x:0.1,y:0.1,w:0.8,h:0.8}, scale:100, rot:0, flipH:1, flipV:1 };
+  ['ed-bright','ed-contrast','ed-sat','ed-scale'].forEach(id => { document.getElementById(id).value = 100; document.getElementById(id+'-val').textContent = '100%'; });
+  document.querySelectorAll('[data-look]').forEach(c => c.classList.toggle('active', c.dataset.look==='none'));
+  document.querySelectorAll('[data-crop]').forEach(c => c.classList.toggle('active', c.dataset.crop==='orig'));
+  document.getElementById('crop-box').classList.remove('active');
+  const url = await getOrigUrl(item.uid);
+  const img = new Image();
+  img.onload = () => { ed.img = img; renderEditorCanvas(); };
+  img.src = url;
+  document.getElementById('modal-editor').classList.add('open');
+}
+(function setupManualCropDrag() {
+  const box = document.getElementById('crop-box'), canvas = document.getElementById('editor-canvas');
+  let mode = null, startX = 0, startY = 0, startRect = null;
+  box.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    const h = e.target.closest('.crop-handle');
+    mode = h ? h.dataset.h : 'move';
+    startX = e.clientX; startY = e.clientY;
+    startRect = Object.assign({}, ed.freeRect);
+    box.setPointerCapture?.(e.pointerId);
+  });
+  box.addEventListener('pointermove', e => {
+    if (!mode || !startRect) return;
+    const cRect = canvas.getBoundingClientRect();
+    if (!cRect.width || !cRect.height) return;
+    const dx = (e.clientX - startX) / cRect.width, dy = (e.clientY - startY) / cRect.height, minSize = 0.14;
+    let { x, y, w, h } = startRect;
+    if (mode === 'move') {
+      x = Math.max(0, Math.min(1 - w, x + dx));
+      y = Math.max(0, Math.min(1 - h, y + dy));
+    } else {
+      if (mode.includes('e')) w = Math.max(minSize, Math.min(1 - x, w + dx));
+      if (mode.includes('s')) h = Math.max(minSize, Math.min(1 - y, h + dy));
+      if (mode.includes('w')) { const nx = Math.max(0, Math.min(x + w - minSize, x + dx)); w = (x + w) - nx; x = nx; }
+      if (mode.includes('n')) { const ny = Math.max(0, Math.min(y + h - minSize, y + dy)); h = (y + h) - ny; y = ny; }
+    }
+    ed.freeRect = { x, y, w, h };
+    syncCropBoxOverlay();
+  });
+  const end = () => { mode = null; startRect = null; };
+  box.addEventListener('pointerup', end);
+  box.addEventListener('pointercancel', end);
+})();
+function closeEditor() { document.getElementById('modal-editor').classList.remove('open'); ed.item = null; }
+document.getElementById('btn-viewer-edit').onclick = () => { if (state.viewerItem) openEditor(state.viewerItem); };
+document.getElementById('btn-ed-cancel').onclick = closeEditor;
+document.getElementById('btn-ed-save').onclick = async () => {
+  if (!ed.item || !ed.img) return;
+  const canvas = document.getElementById('editor-canvas');
+  let outCanvas = canvas;
+  if (ed.crop === 'free') {
+    const r = ed.freeRect;
+    const sx = Math.max(0, Math.round(r.x * canvas.width)), sy = Math.max(0, Math.round(r.y * canvas.height));
+    const sw = Math.max(20, Math.min(canvas.width - sx, Math.round(r.w * canvas.width)));
+    const sh = Math.max(20, Math.min(canvas.height - sy, Math.round(r.h * canvas.height)));
+    outCanvas = document.createElement('canvas'); outCanvas.width = sw; outCanvas.height = sh;
+    outCanvas.getContext('2d').drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+  }
+  const newBlob = await new Promise(res => outCanvas.toBlob(b => res(b), 'image/jpeg', 0.92));
+  if (!newBlob) return;
+  const target = ed.item;
+  if (!target.hasOrig) {
+    const oldOrig = await VaultDB.getBlob('originals', target.uid);
+    if (oldOrig) {
+      const db = await VaultDB.open();
+      await new Promise(res => {
+        const tx = db.transaction(['originals'], 'readwrite');
+        tx.objectStore('originals').put(oldOrig, target.uid + '_bak');
+        tx.oncomplete = () => res();
+      });
+      target.hasOrig = true;
+    }
+  }
+  const { thumbBlob, color } = await createThumbAndColor(newBlob);
+  target.color = color;
+  await VaultDB.putDesign(target, thumbBlob, newBlob);
+  BlobLRU.drop('t_' + target.uid); BlobLRU.drop('o_' + target.uid);
+  closeEditor(); openViewer(target); renderGrid(); renderTiles(); showToast('photo updated');
+};
+document.querySelectorAll('.ed-tab').forEach(tab => tab.onclick = () => {
+  document.querySelectorAll('.ed-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.ed-pane').forEach(p => p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById('ed-pane-' + tab.dataset.edtab).classList.add('active');
+});
+[['ed-bright','bright'],['ed-contrast','contrast'],['ed-sat','sat'],['ed-scale','scale']].forEach(([id,key]) => {
+  document.getElementById(id).oninput = e => { ed[key] = Number(e.target.value); document.getElementById(id+'-val').textContent = ed[key]+'%'; renderEditorCanvas(); };
+});
+document.querySelectorAll('[data-look]').forEach(btn => btn.onclick = () => { document.querySelectorAll('[data-look]').forEach(c => c.classList.remove('active')); btn.classList.add('active'); ed.look = btn.dataset.look; renderEditorCanvas(); });
+document.querySelectorAll('[data-crop]').forEach(btn => btn.onclick = () => { document.querySelectorAll('[data-crop]').forEach(c => c.classList.remove('active')); btn.classList.add('active'); ed.crop = btn.dataset.crop; if (ed.crop === 'free') ed.freeRect = {x:0.1,y:0.1,w:0.8,h:0.8}; renderEditorCanvas(); });
+document.getElementById('btn-ed-reset').onclick = () => { if (ed.item) openEditor(ed.item); };
+document.getElementById('btn-rot-left').onclick = () => { ed.rot = (ed.rot-90)%360; renderEditorCanvas(); };
+document.getElementById('btn-rot-right').onclick = () => { ed.rot = (ed.rot+90)%360; renderEditorCanvas(); };
+document.getElementById('btn-flip-h').onclick = () => { ed.flipH *= -1; renderEditorCanvas(); };
+document.getElementById('btn-flip-v').onclick = () => { ed.flipV *= -1; renderEditorCanvas(); };
+
+// --- STEP-BY-STEP BACK HANDLER ---
+function handleStepBack() {
+  if (document.getElementById('modal-editor').classList.contains('open')) { closeEditor(); return true; }
+  if (document.getElementById('modal-compare').classList.contains('open')) { document.getElementById('modal-compare').classList.remove('open'); return true; }
+  if (document.getElementById('modal-viewer').classList.contains('open')) { closeViewer(); return true; }
+  if (document.getElementById('modal-settings').classList.contains('open')) { closeSettings(); return true; }
+  if (state.selectMode) { exitSelectMode(false); return true; }
+  if (document.getElementById('color-palette').classList.contains('open')) { document.getElementById('color-palette').classList.remove('open'); document.getElementById('btn-color-toggle').classList.remove('active'); return true; }
+  if (document.getElementById('search-bar').classList.contains('open')) { document.getElementById('search-bar').classList.remove('open'); document.getElementById('btn-search-toggle').classList.remove('active'); return true; }
+  if (document.getElementById('cat-view').classList.contains('active')) { closeCategoryClean(); return true; }
+  return false;
+}
+window.__mdBack = handleStepBack;
+
+function primeHistoryStack(depth = 4) {
+  try { for (let i = 0; i < depth; i++) history.pushState({ app: 'mydesigns', step: i }, ''); } catch (e) {}
+}
+window.addEventListener('popstate', () => {
+  primeHistoryStack(2);
+  if (!handleStepBack()) {
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (capApp && typeof capApp.minimizeApp === 'function') capApp.minimizeApp();
+  }
+});
+document.addEventListener('DOMContentLoaded', () => {
+  primeHistoryStack(4);
+  try {
+    const cap = window.Capacitor && window.Capacitor.Plugins;
+    const capApp = cap && cap.App;
+    if (capApp && typeof capApp.addListener === 'function') {
+      capApp.addListener('backButton', () => {
+        if (!handleStepBack() && typeof capApp.minimizeApp === 'function') capApp.minimizeApp();
+      });
+    }
+    const sb = cap && cap.StatusBar;
+    if (sb) { sb.setOverlaysWebView?.({ overlay: true }); sb.setBackgroundColor?.({ color: '#00000000' }); sb.hide?.(); }
+  } catch (e) {}
+});
+
+// Edge swipe-back fallback
+(function setupEdgeSwipeBack() {
+  let sx = 0, sy = 0, active = false, fired = false;
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    if (t.clientX <= 22) { active = true; fired = false; sx = t.clientX; sy = t.clientY; } else active = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!active || fired || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    if (t.clientX - sx > 85 && Math.abs(t.clientY - sy) < 48) { fired = true; handleStepBack(); }
+  }, { passive: true });
+  document.addEventListener('touchend', () => { active = false; fired = false; }, { passive: true });
+})();
+
+// Scroll-linked subtle ambient color tint (throttled via RAF)
+(function setupAmbientScroll() {
+  const catView = document.getElementById('cat-view');
+  let ticking = false;
+  catView.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const cards = catView.querySelectorAll('.photo-card');
+      for (const c of cards) {
+        const r = c.getBoundingClientRect();
+        if (r.bottom > 110 && r.top < 320) {
+          const dot = c.querySelector('.dom-dot');
+          if (dot && dot.style.background) document.documentElement.style.setProperty('--ambient-tint', dot.style.background);
+          break;
+        }
+      }
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+
+// --- AUTO-MIGRATE OLD localStorage PHOTOS TO INDEXEDDB ON FIRST BOOT ---
+async function bootApp() {
+  applyTheme();
+  renderTiles();
+  renderPalette();
+  try {
+    await VaultDB.open();
+  } catch (e) {
+    console.warn('VaultDB open failed', e);
+    return;
+  }
+  let metaList = await VaultDB.getAllMeta();
+
+  // Migrate legacy localStorage designs (v1–v14) seamlessly so old photos are never lost
+  const legacyRaw = localStorage.getItem('pv_designs_v1');
+  if (legacyRaw && !localStorage.getItem('pv_migrated_v2')) {
+    try {
+      const legacy = JSON.parse(legacyRaw);
+      if (Array.isArray(legacy) && legacy.length) {
+        for (const item of legacy) {
+          const uid = item.uid || makeUid();
+          const meta = { uid, id: item.id || uid.slice(-6), cat: item.cat || CATEGORIES[0], title: item.title || '', note: item.note || '', color: item.color || '#ff2d55', fav: !!item.fav, repeat: !!item.repeat, date: item.date || Date.now(), hasOrig: false };
+          if (item.src && item.src.startsWith('data:')) {
+            const b = dataUrlToBlob(item.src);
+            if (b) {
+              const { thumbBlob } = await createThumbAndColor(b);
+              await VaultDB.putDesign(meta, thumbBlob, b);
+            }
+          }
+        }
+        localStorage.setItem('pv_migrated_v2', '1');
+        localStorage.removeItem('pv_designs_v1'); // free localStorage completely!
+        metaList = await VaultDB.getAllMeta();
+      }
+    } catch (e) {}
+  }
+
+  state.designs = metaList;
+  renderTiles();
+  renderPalette();
+  updateStorageInfo();
+}
+
+bootApp();
+
+// --- V16 ENHANCEMENTS: Sticky Glass Category Morph + Scroll-to-Top + Total Pill + Viewer Slideshow ---
+(function setupV16Features() {
+  const catView = document.getElementById('cat-view');
+  const scrollTopBtn = document.getElementById('btn-scroll-top');
+
+  // Toggle .scrolled on #cat-view so Category Panorama morphs into transparent glass as photos glide underneath
+  let sTick = false;
+  catView.addEventListener('scroll', () => {
+    if (sTick) return;
+    sTick = true;
+    requestAnimationFrame(() => {
+      const y = catView.scrollTop;
+      const isScrolled = y > 18;
+      if (catView.classList.contains('scrolled') !== isScrolled) {
+        catView.classList.toggle('scrolled', isScrolled);
+        requestAnimationFrame(() => { measurePano(); centerPanoOnCat(state.currentCat, false); });
+      }
+      scrollTopBtn.classList.toggle('show', y > 360);
+      sTick = false;
+    });
+  }, { passive: true });
+
+  scrollTopBtn.onclick = () => catView.scrollTo({ top: 0, behavior: 'smooth' });
+
+
+
+  // Viewer Auto-Slideshow (great for showing catalog to customers hands-free)
+  let slideTimer = null;
+  const slideBtn = document.getElementById('btn-viewer-slide');
+  function stopSlideshow() {
+    if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+    if (slideBtn) slideBtn.textContent = '▶ play';
+  }
+  if (slideBtn) {
+    slideBtn.onclick = () => {
+      if (slideTimer) { stopSlideshow(); return; }
+      if (currentFiltered.length < 2) { showToast('need 2+ photos'); return; }
+      slideBtn.textContent = '⏸ pause';
+      slideTimer = setInterval(() => {
+        if (!state.viewerItem || !document.getElementById('modal-viewer').classList.contains('open')) { stopSlideshow(); return; }
+        const idx = currentFiltered.findIndex(x => x.uid === state.viewerItem.uid);
+        if (idx < 0) { stopSlideshow(); return; }
+        openViewer(currentFiltered[(idx + 1) % currentFiltered.length]);
+      }, 2400);
+    };
+  }
+  const _origCloseViewer = closeViewer;
+  closeViewer = function() { stopSlideshow(); _origCloseViewer(); };
+})();
+
+</script>
+</body>
+</html>
